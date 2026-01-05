@@ -14,10 +14,7 @@ export function meta() {
 
 interface StorageInfo {
 	usage: number;
-	quota: number;
 	usageMB: string;
-	quotaMB: string;
-	percentUsed: string;
 }
 
 export default function Home() {
@@ -30,20 +27,12 @@ export default function Home() {
 		if ('storage' in navigator && 'estimate' in navigator.storage) {
 			try {
 				const estimate = await navigator.storage.estimate();
-
 				const usage = estimate.usage || 0;
-				const quota = estimate.quota || 0;
-
 				const usageMB = (usage / (1024 * 1024)).toFixed(2);
-				const quotaMB = (quota / (1024 * 1024)).toFixed(2);
-				const percentUsed = quota > 0 ? ((usage / quota) * 100).toFixed(2) : '0';
 
 				return {
 					usage,
-					quota,
 					usageMB,
-					quotaMB,
-					percentUsed
 				};
 			} catch (err) {
 				console.error('Error getting storage estimate:', err);
@@ -122,21 +111,7 @@ export default function Home() {
 						textAlign: 'right'
 					}}>
 						<div style={{ marginBottom: '2px' }}>
-							{storageInfo.usageMB} MB / {storageInfo.quotaMB} MB
-						</div>
-						<div style={{
-							width: '100%',
-							height: '4px',
-							backgroundColor: '#e0e0e0',
-							borderRadius: '2px',
-							overflow: 'hidden'
-						}}>
-							<div style={{
-								width: `${storageInfo.percentUsed}%`,
-								height: '100%',
-								backgroundColor: parseFloat(storageInfo.percentUsed) > 80 ? '#ff4444' :
-									parseFloat(storageInfo.percentUsed) > 60 ? '#ffaa00' : '#4CAF50',
-							}} />
+							{storageInfo.usageMB} MB
 						</div>
 					</div>
 				)}
